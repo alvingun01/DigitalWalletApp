@@ -29,6 +29,13 @@ angular.module("walletApp").factory("httpService", ['$http', function ($http) {
             return $http.get('https://api.coingecko.com/api/v3/coins/list', {
                 withCredentials: false
             });
+        },
+        transfer: function (transferData) {
+            return $http.post('http://localhost:8080/api/wallets/transfer', {
+                recipient: transferData.recipient,
+                tokenSymbol: transferData.tokenSymbol,
+                amount: transferData.amount
+            });
         }
     };
 }])

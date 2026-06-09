@@ -14,6 +14,9 @@ angular.module("walletApp").controller("portfolioController", ['$scope', '$locat
             console.log(error);
         });
     }
+    $scope.transfer = function () {
+        $location.path("/transfer");
+    }
     $scope.buy = function () {
         $location.path("/buy");
     }

@@ -1,4 +1,5 @@
 <div>
+    <button ng-click="back()" class="btn btn-secondary btn-sm">Back</button>
     <form>
         <label>Username to transfer to</label>
         <input type="text" placeholder="Username to transfer to" ng-model="transfer_to" required>
@@ -10,7 +11,7 @@
         </select>
 
         <label>Amount to transfer</label>
-        <input type="text" placeholder="Amount to transfer" ng-model="amount" required>
-        <button type="submit" ng-click="transfer()">Transfer</button>
+        <input type="number" placeholder="Amount to transfer" ng-model="amount" required>
+        <button class="btn btn-primary btn-sm" type="submit" ng-click="transfer()">Transfer</button>
     </form>
 </div>
