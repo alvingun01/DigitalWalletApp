@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Wallet</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- AngularJS CDN Script -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <!-- Angular Route Module -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+</head>
+
+<body ng-app="walletApp">
+    <div ng-view></div>
+
+    <!-- Core App Scripts -->
+    <script src="app.js"></script>
+    <script src="service/httpService.js"></script>
+    <script src="controller/loginController.js"></script>
+    <script src="controller/signupController.js"></script>
+    <script src="controller/portfolioController.js"></script>
+    <script src="controller/buyController.js"></script>
+</body>
+
+</html>

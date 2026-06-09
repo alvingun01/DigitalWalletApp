@@ -1,0 +1,27 @@
+<div class="app-wrapper">
+    <div class="header-row">
+        <h2>My Portfolio</h2>
+        <div class="btn-group">
+            <button class="btn btn-primary btn-sm" ng-click="buy()">Buy</button>
+            <button class="btn btn-secondary btn-sm" ng-click="logout()">Logout</button>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Symbol</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="token in portfolio">
+                    <td>{{token.name}}</td>
+                    <td><span class="symbol-code">{{token.symbol | uppercase}}</span></td>
+                    <td>{{token.balance}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
