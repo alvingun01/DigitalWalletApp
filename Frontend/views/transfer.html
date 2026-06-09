@@ -1,0 +1,16 @@
+<div>
+    <form>
+        <label>Username to transfer to</label>
+        <input type="text" placeholder="Username to transfer to" ng-model="transfer_to" required>
+
+        <label>Coin to transfer</label>
+        <select ng-model="coinSelected">
+            <option value="" disabled selected>Select a coin to transfer</option>
+            <option ng-repeat="coin in coinSelection" value="{{coin.symbol}}">{{coin.symbol}}</option>
+        </select>
+
+        <label>Amount to transfer</label>
+        <input type="text" placeholder="Amount to transfer" ng-model="amount" required>
+        <button type="submit" ng-click="transfer()">Transfer</button>
+    </form>
+</div>
