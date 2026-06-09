@@ -86,6 +86,50 @@ public class WalletService {
                 request.usdAmount());
     }
 
+    @Transactional
+    public SellResponseDTO sellCoins(User user, SellRequestDTO request) {
+        Wallet wallet = walletRepository.findByUser(user)
+                .orElseThrow(() -> new WalletException("User does not own a wallet"));
+        Token token = tokenRepository.findBySymbol(request.tokenSymbol().toUpperCase())
+                .orElseThrow(() -> new WalletException("Token not found: " + request.tokenSymbol()));
+        BigDecimal livePrice = coinGeckoService.getTokenPriceInUsd(token.getTokenId());
+
+        WalletAsset walletAsset = walletAssetRepository.findByWalletAndTokenForUpdate(wallet, token)
+                .orElseThrow(() -> new WalletException("You do not own any " + token.getSymbol()));
+
+        BigDecimal amountToSell = request.amount();
+        if (walletAsset.getBalance().compareTo(amountToSell) < 0) {
+            throw new WalletException("Insufficient balance of " + token.getSymbol() + " to sell");
+        }
+
+        walletAsset.setBalance(walletAsset.getBalance().subtract(amountToSell));
+        walletAsset.setLastUpdated(LocalDateTime.now());
+        walletAssetRepository.save(walletAsset);
+
+        BigDecimal usdAmount = amountToSell.multiply(livePrice);
+
+        String txHash = "0x" + generateRandomHex(64);
+        Transaction tx = new Transaction();
+        tx.setSourceAddress(wallet.getPublicAddress());
+        tx.setTargetAddress(null);
+        tx.setToken(token);
+        tx.setAmount(amountToSell);
+        tx.setNetworkFee(BigDecimal.ZERO);
+        tx.setTxHash(txHash);
+        tx.setTransactionType("SELL");
+        tx.setStatus("SUCCESS");
+        tx.setTimestamp(LocalDateTime.now());
+        transactionRepository.save(tx);
+
+        return new SellResponseDTO(
+                txHash,
+                token.getSymbol(),
+                amountToSell,
+                livePrice,
+                usdAmount
+        );
+    }
+
     /**
      * Compiles the user's multi-coin balance portfolio and computes active USD
      * valuations using the CoinGecko API.

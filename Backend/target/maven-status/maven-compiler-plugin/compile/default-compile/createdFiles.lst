@@ -17,6 +17,7 @@ com/wallet/digitalwallet/exception/GlobalExceptionHandler.class
 com/wallet/digitalwallet/dto/BuyRequestDTO.class
 com/wallet/digitalwallet/model/User.class
 com/wallet/digitalwallet/dto/UserResponse.class
+com/wallet/digitalwallet/dto/SellResponseDTO.class
 com/wallet/digitalwallet/repository/WalletRepository.class
 com/wallet/digitalwallet/controller/WalletController.class
 com/wallet/digitalwallet/repository/TransactionRepository.class
@@ -29,6 +30,7 @@ com/wallet/digitalwallet/dto/BuyResponseDTO.class
 com/wallet/digitalwallet/dto/TransferResponseDTO.class
 com/wallet/digitalwallet/repository/TokenRepository.class
 com/wallet/digitalwallet/service/CoinGeckoService.class
+com/wallet/digitalwallet/dto/SellRequestDTO.class
 com/wallet/digitalwallet/dto/RegisterRequest.class
 com/wallet/digitalwallet/repository/UserRepository.class
 com/wallet/digitalwallet/config/WebConfig.class

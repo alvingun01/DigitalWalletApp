@@ -22,5 +22,13 @@ angular.module("walletApp", ["ngRoute"]).config(function ($routeProvider, $httpP
             templateUrl: "views/transfer.html",
             controller: "transferController"
         })
+        .when("/transactions", {
+            templateUrl: "views/transactions.html",
+            controller: "transactionsController"
+        })
+        .when("/sell", {
+            templateUrl: "views/sell.html",
+            controller: "sellController"
+        })
         .otherwise({ redirectTo: "/login" });
 })

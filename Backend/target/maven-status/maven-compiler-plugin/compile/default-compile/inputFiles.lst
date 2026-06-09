@@ -1,7 +1,9 @@
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/dto/TransferResponseDTO.java
+/Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/dto/SellRequestDTO.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/model/WalletAsset.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/dto/RegisterResponse.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/dto/TransferRequestDTO.java
+/Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/dto/SellResponseDTO.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/repository/WalletAssetRepository.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/config/WebConfig.java
 /Users/alvin/Documents/DigitalWalletApp/Backend/src/main/java/com/wallet/digitalwallet/DigitalWalletApplication.java

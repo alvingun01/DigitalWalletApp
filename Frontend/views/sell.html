@@ -1,0 +1,12 @@
+<div>
+    <form ng-submit="sell()">
+        <label>Coin to sell</label>
+        <select ng-model="coinSelected">
+            <option value="" disabled selected>Select a coin to sell</option>
+            <option ng-repeat="coin in coinSelection" value="{{coin.symbol}}">{{coin.symbol}}</option>
+        </select>
+        <label for="amount">Amount:</label>
+        <input type="number" ng-model="amount" id="amount" required>
+        <button type="submit">Sell</button>
+    </form>
+</div>

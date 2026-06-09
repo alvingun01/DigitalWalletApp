@@ -1,0 +1,22 @@
+<div>
+    <table>
+        <th>
+            Coin Symbol
+        </th>
+        <th>
+            Amount
+        </th>
+        <th>
+            Transaction Type
+        </th>
+        <th>
+            Date Time
+        </th>
+        <td ng-repeat="t in transactions">
+            {{t.coin_symbol}}
+            {{t.amount}}
+            {{t.type}}
+            {{t.date_time}}
+        </td>
+    </table>
+</div>

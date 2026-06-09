@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.wallet.digitalwallet.controller.UserControllerTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.933 s -- in com.wallet.digitalwallet.controller.UserControllerTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.383 s -- in com.wallet.digitalwallet.controller.UserControllerTest

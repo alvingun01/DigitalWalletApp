@@ -36,6 +36,15 @@ angular.module("walletApp").factory("httpService", ['$http', function ($http) {
                 tokenSymbol: transferData.tokenSymbol,
                 amount: transferData.amount
             });
+        },
+        getAllTransactions: function () {
+            return $http.get('http://localhost:8080/api/wallets/transactions');
+        },
+        sell: function (symbol, amount) {
+            return $http.post('http://localhost:8080/api/wallets/sell', {
+                tokenSymbol: symbol,
+                amount: amount
+            });
         }
     };
 }])
