@@ -1,22 +1,35 @@
-<div>
-    <table>
-        <th>
-            Coin Symbol
-        </th>
-        <th>
-            Amount
-        </th>
-        <th>
-            Transaction Type
-        </th>
-        <th>
-            Date Time
-        </th>
-        <td ng-repeat="t in transactions">
-            {{t.coin_symbol}}
-            {{t.amount}}
-            {{t.type}}
-            {{t.date_time}}
-        </td>
-    </table>
+<div class="transactions-wrapper">
+    <div class="header-row">
+        <h2>Transaction History</h2>
+        <button ng-click="back()" class="btn btn-secondary btn-sm">Back</button>
+    </div>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Coin Symbol</th>
+                    <th>Amount</th>
+                    <th>Transaction Type</th>
+                    <th>Date Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="t in transactions">
+                    <td>
+                        <span class="symbol-code">{{t.token.symbol | uppercase}}</span>
+                    </td>
+                    <td ng-class="{'tx-sell': getColour(t.transactionType) === 'red', 'tx-buy': getColour(t.transactionType) === 'green'}">
+                        {{t.amount}}
+                    </td>
+                    <td>
+                        {{t.transactionType}}
+                    </td>
+                    <td>
+                        {{t.timestamp | date:'dd/MM/yyyy HH:mm:ss'}}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>

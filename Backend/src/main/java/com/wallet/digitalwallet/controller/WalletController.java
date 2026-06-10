@@ -5,6 +5,7 @@ import com.wallet.digitalwallet.dto.BuyResponseDTO;
 import com.wallet.digitalwallet.dto.PortfolioResponseDTO;
 import com.wallet.digitalwallet.dto.SellRequestDTO;
 import com.wallet.digitalwallet.dto.SellResponseDTO;
+import com.wallet.digitalwallet.dto.TransactionsResponseDTO;
 import com.wallet.digitalwallet.dto.TransferRequestDTO;
 import com.wallet.digitalwallet.dto.TransferResponseDTO;
 import com.wallet.digitalwallet.model.User;
@@ -69,5 +70,13 @@ public class WalletController {
         }
         SellResponseDTO response = walletService.sellCoins(currentUser, request);
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/transactions")
+    public ResponseEntity<TransactionsResponseDTO> getTransactions(@AuthenticationPrincipal User currentUser) {
+        if (currentUser == null) {
+            return ResponseEntity.status(401).build();
+        }
+        return ResponseEntity.ok(walletService.getAllTransactions(currentUser));
     }
 }

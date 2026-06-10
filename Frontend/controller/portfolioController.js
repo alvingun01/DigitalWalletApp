@@ -20,5 +20,8 @@ angular.module("walletApp").controller("portfolioController", ['$scope', '$locat
     $scope.buy = function () {
         $location.path("/buy");
     }
+    $scope.transactions = function () {
+        $location.path("/transactions");
+    }
 
 }])

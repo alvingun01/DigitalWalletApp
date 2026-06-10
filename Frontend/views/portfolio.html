@@ -1,11 +1,12 @@
 <div class="app-wrapper">
     <div class="header-row">
         <h2>My Portfolio</h2>
-        <div class="btn-group">
-            <button class="btn btn-primary btn-sm" ng-click="buy()">Buy</button>
-            <button class="btn btn-secondary btn-sm" ng-click="logout()">Logout</button>
-            <button class="btn btn-secondary btn-sm" ng-click="transfer()">Transfer</button>
-        </div>
+        <button class="btn btn-danger btn-sm" ng-click="logout()">Logout</button>
+    </div>
+    <div class="btn-group" style="margin-bottom: 20px; justify-content: flex-start; margin-top: 0;">
+        <button class="btn btn-primary btn-sm" ng-click="buy()">Buy Coins</button>
+        <button class="btn btn-secondary btn-sm" ng-click="transfer()">Transfer</button>
+        <button class="btn btn-secondary btn-sm" ng-click="transactions()">Transactions</button>
     </div>
     <div class="table-container">
         <table>

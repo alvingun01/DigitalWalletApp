@@ -126,8 +126,23 @@ public class WalletService {
                 token.getSymbol(),
                 amountToSell,
                 livePrice,
-                usdAmount
-        );
+                usdAmount);
+    }
+
+    public TransactionsResponseDTO getAllTransactions(User user) {
+        Wallet wallet = walletRepository.findByUser(user)
+                .orElseThrow(() -> new WalletException("User does not own a wallet"));
+        List<Transaction> transactions = transactionRepository
+                .findByWalletAddress(wallet.getPublicAddress());
+        transactions.forEach(t -> {
+            if (t.getTransactionType().equals("TRANSFER") && t.getSourceAddress().equals(wallet.getPublicAddress())) {
+                t.setTransactionType("TRANSFER OUT");
+            } else if (t.getTransactionType().equals("TRANSFER")
+                    && t.getTargetAddress().equals(wallet.getPublicAddress())) {
+                t.setTransactionType("TRANSFER IN");
+            }
+        });
+        return new TransactionsResponseDTO(transactions);
     }
 
     /**

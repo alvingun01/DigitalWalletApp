@@ -28,7 +28,7 @@
 body {
     background-color: var(--bg-primary);
     background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
-                      radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
     color: var(--text-primary);
     font-family: var(--font-sans);
     min-height: 100vh;
@@ -50,6 +50,19 @@ body {
     padding: 32px;
     box-shadow: var(--shadow);
 }
+
+.transactions-wrapper {
+    width: 100%;
+    max-width: 800px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+
 
 h2 {
     font-family: var(--font-heading);
@@ -255,13 +268,29 @@ tr:hover td {
 .suggestions-dropdown::-webkit-scrollbar {
     width: 6px;
 }
+
 .suggestions-dropdown::-webkit-scrollbar-track {
     background: transparent;
 }
+
 .suggestions-dropdown::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.15);
     border-radius: 3px;
 }
+
 .suggestions-dropdown::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.25);
+}
+
+/* Transaction Types Styling */
+.tx-sell {
+    color: var(--danger-color) !important;
+}
+
+.tx-buy {
+    color: var(--success-color) !important;
+}
+
+.tx-transfer {
+    color: var(--text-secondary) !important;
 }
