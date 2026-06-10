@@ -294,3 +294,33 @@ tr:hover td {
 .tx-transfer {
     color: var(--text-secondary) !important;
 }
+
+/* Autocomplete Suggestion Items Styling */
+.symbol-badge {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary-color);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.symbol-name-text {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.select-action {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.6;
+    transition: all 0.15s ease;
+}
+
+.suggestion-item:hover .select-action {
+    color: var(--primary-color);
+    opacity: 1;
+}

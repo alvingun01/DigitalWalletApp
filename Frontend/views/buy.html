@@ -1,5 +1,9 @@
 <div class="app-wrapper">
-    <h2>Buy Token</h2>
+    <div class="header-row">
+        <h2>Buy Token</h2>
+        <button type="button" class="btn btn-secondary btn-sm" ng-click="backToPortfolio()">Back</button>
+    </div>
+
     <form ng-submit="buyToken()">
         <div class="form-group">
             <label>Token Symbol</label>
@@ -9,8 +13,11 @@
                 <div class="suggestions-dropdown" ng-show="showSuggestions && buy.symbol">
                     <div class="suggestion-item" ng-repeat="s in symbols | filter:buy.symbol | limitTo:10"
                         ng-mousedown="selectSymbol(s)">
-                        <span class="symbol-code">{{s.symbol | uppercase}}</span>
-                        <span class="symbol-name">{{s.name}}</span>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="symbol-badge">{{s.symbol | uppercase}}</span>
+                            <span class="symbol-name-text">{{s.name}}</span>
+                        </div>
+                        <span class="select-action">Select</span>
                     </div>
                     <div class="no-suggestions" ng-show="(symbols | filter:buy.symbol).length === 0">
                         No tokens found
@@ -18,13 +25,12 @@
                 </div>
             </div>
         </div>
+
         <div class="form-group">
             <label>Amount (USD)</label>
             <input type="number" step="any" placeholder="Amount in USD" ng-model="buy.amount" required>
         </div>
-        <div class="btn-group">
-            <button type="submit" class="btn btn-primary">Buy</button>
-            <button type="button" class="btn btn-secondary" ng-click="backToPortfolio()">Back</button>
-        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Confirm Purchase</button>
     </form>
 </div>
